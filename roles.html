@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <title>الأدوار السبعة | منصة وابل</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="طب عن بعد, منصة وابل, تليميدسن, حجز مواعيد طبية, استشارات مرئية, إدارة عيادات, Wabil Telemedicine" name="keywords">
+    <meta content="اكتشف مساحات العمل المستقلة للأدوار السبعة في منصة وابل: المريض، الطبيب، الاستقبال، المختبر، الأشعة، الصيدلي، ومدير النظام." name="description">
+    <meta property="og:title" content="الأدوار السبعة | منصة وابل">
+    <meta property="og:description" content="اكتشف مساحات العمل المستقلة للأدوار السبعة في منصة وابل: المريض، الطبيب، الاستقبال، المختبر، الأشعة، الصيدلي، ومدير النظام.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+
+    <link href="css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="css/style.css?v=4" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">تحميل...</span>
+            </div>
+        </div>
+
+        <div class="container-xxl position-relative p-0" id="home">
+            <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+                <a href="index.html" class="navbar-brand p-0 d-flex align-items-center">
+                    <img src="img/logo/logo.png" alt="شعار منصة وابل" style="max-height: 38px; width: auto;">
+                    <h1 class="m-0 ms-2">منصة وابل</h1>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="القائمة">
+                    <span class="fa fa-bars"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto py-0">
+                        <a href="index.html" class="nav-item nav-link">الرئيسية</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">المنصة</a>
+                            <div class="dropdown-menu m-0">
+                                <a href="about.html" class="dropdown-item">عن منصة وابل</a>
+                                <a href="feature.html" class="dropdown-item">الخصائص والوحدات</a>
+                                <a href="roles.html" class="dropdown-item active">الأدوار السبعة</a>
+                                <a href="implementation.html" class="dropdown-item">الإطلاق والدعم الفني</a>
+                                <a href="security.html" class="dropdown-item">الأمان والامتثال</a>
+                            </div>
+                        </div>
+                        <a href="pricing.html" class="nav-item nav-link">الباقات</a>
+                        <a href="review.html" class="nav-item nav-link">الأثر والنتائج</a>
+                        <a href="faq.html" class="nav-item nav-link">الأسئلة الشائعة</a>
+                        <a href="contact.html" class="nav-item nav-link">تواصل معنا</a>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary-gradient rounded-pill py-2 px-4 ms-lg-3 d-none d-lg-block">احجز عرضًا تجريبيًا</a>
+                </div>
+            </nav>
+            <div class="container-xxl bg-primary inner-header">
+                <div class="container px-lg-5 py-5 text-center wow fadeInUp" data-wow-delay="0.1s">
+                    <h1 class="text-white mb-3">الأدوار السبعة في منصة وابل</h1>
+                    <p class="text-white-50 mb-0 mx-auto" style="max-width: 720px;">لكل طرف في مركزك الطبي واجهته الخاصة وصلاحياته المنفصلة لضمان دقة وسرعة العمل.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-xxl py-5">
+            <div class="container py-5 px-lg-5">
+                <div class="text-center mb-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <h5 class="text-primary-gradient fw-medium">صلاحيات ومساحات عمل مستقلة</h5>
+                    <h1>اختر الدور لاستعراض مهامه اليومية</h1>
+                </div>
+
+                <ul class="nav nav-pills justify-content-center wabil-tabs mb-5" id="rolesTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#role-patient" type="button">المريض والتابعون</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-doctor" type="button">الطبيب</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-rec" type="button">الاستقبال</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-lab" type="button">المختبر</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-rad" type="button">الأشعة</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-phr" type="button">الصيدلي</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#role-admin" type="button">مدير النظام</button></li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="role-patient">
+                        <div class="role-detail-panel">
+                            <div class="row g-4 align-items-center">
+                                <div class="col-lg-8">
+                            <h3 class="mb-3"><i class="fa fa-user text-primary ms-2"></i>واجهة المريض والتابعين</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6"><ul class="check-list">
+                                    <li><i class="fa fa-check-circle"></i><span>التسجيل والتحقق الآمن عبر رقم الهاتف وOTP.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>إدارة الملف الشخصي وإضافة التابعين وأفراد الأسرة.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>البحث في الأطباء بالاسم أو التخصص أو العيادة وعرض التقييمات.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>حجز مواعيد الاستشارة والمتابعة وإعادة جدولتها أو إلغاؤها.</span></li>
+                                </ul></div>
+                                <div class="col-md-6"><ul class="check-list">
+                                    <li><i class="fa fa-check-circle"></i><span>متابعة الحجوزات (المؤكدة، المكتملة، المعاد جدولتها، الملغاة).</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>إرسال طلب استشارة عاجل ومتابعة حالة القبول.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>عرض وتحميل الوصفات والتقارير والطلبات الطبية بصيغة PDF.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>تقييم الطبيب بعد الزيارة، دعم العربية والإنجليزية (مع إمكانية إضافة لغات أخرى عند الطلب)، والسمتين الفاتحة والداكنة.</span></li>
+                                </ul></div>
+                            </div>
+                                </div>
+                                <div class="col-lg-4 text-center">
+                                    <div class="phone-mockup" style="width:230px;max-width:100%;overflow:hidden;box-sizing:border-box;">
+                                        <img src="img/screenshots/wabil-ar-account.png" alt="واجهة حساب المريض وإعدادات التطبيق" class="phone-screen-img" style="width:100%;max-width:100%;height:auto;display:block;border-radius:26px;">
+                                    </div>
+                                    <div class="mockup-caption">حساب المريض وإعدادات اللغة والمظهر</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-doctor">
+                        <div class="role-detail-panel">
+                            <div class="row g-4 align-items-center">
+                                <div class="col-lg-8">
+                            <h3 class="mb-3"><i class="fa fa-user-md text-primary ms-2"></i>مساحة الطبيب</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6"><ul class="check-list">
+                                    <li><i class="fa fa-check-circle"></i><span>إدارة الملف المهني ورفع الشهادات والمستندات لاعتمادها قبل التفعيل.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>مولّد قوالب الجداول الزمنية ومعاينتها وجدولة المواعيد بمرونة.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>إدارة الحجوزات وكشوف المرضى السابقة والقادمة.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>استلام الطلبات العاجلة والرد عليها فوراً.</span></li>
+                                </ul></div>
+                                <div class="col-md-6"><ul class="check-list">
+                                    <li><i class="fa fa-check-circle"></i><span>بدء وإدارة مكالمات الصوت والفيديو والمحادثات المرفقة.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>إصدار الوصفات وطلبات المختبر والأشعة والتقارير والإحالات والإجازات المرضية.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>البحث في تصنيف الأمراض ICD وحجز مواعيد المتابعة.</span></li>
+                                    <li><i class="fa fa-check-circle"></i><span>عرض الحركة المالية الخاصة بالطبيب.</span></li>
+                                </ul></div>
+                            </div>
+                                </div>
+                                <div class="col-lg-4 text-center">
+                                    <div class="phone-mockup" style="width:230px;max-width:100%;overflow:hidden;box-sizing:border-box;">
+                                        <img src="img/screenshots/wabil-ar-doctor.png" alt="واجهة تسجيل الطبيب واعتماد الوثائق" class="phone-screen-img" style="width:100%;max-width:100%;height:auto;display:block;border-radius:26px;">
+                                    </div>
+                                    <div class="mockup-caption">ملف الطبيب واعتماد الشهادات والوثائق</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-rec">
+                        <div class="role-detail-panel">
+                            <h3 class="mb-3"><i class="fa fa-concierge-bell text-primary ms-2"></i>واجهة الاستقبال</h3>
+                            <ul class="check-list">
+                                <li><i class="fa fa-check-circle"></i><span>إدارة الحجوزات والمرضى والمواعيد اليومية للمركز.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>استعراض جداول الأطباء وتنظيم المواعيد وتحويلها أو تعديلها.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>تنفيذ العمليات التشغيلية المرتبطة بقبول المرضى وحالاتهم.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>إدارة الملف الشخصي لموظف الاستقبال.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-lab">
+                        <div class="role-detail-panel">
+                            <h3 class="mb-3"><i class="fa fa-flask text-primary ms-2"></i>واجهة المختبر</h3>
+                            <ul class="check-list">
+                                <li><i class="fa fa-check-circle"></i><span>استعراض طلبات الفحوص المخبرية المعنونة للمختبر.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>مراجعة بيانات المريض وتفاصيل الطلب الطبي المرتبط بالاستشارة.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>تحديث حالة الطلب وفق سير العمل المعتمد.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>إدارة الملف المهني وبيانات مركز المختبر.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-rad">
+                        <div class="role-detail-panel">
+                            <h3 class="mb-3"><i class="fa fa-x-ray text-primary ms-2"></i>واجهة أخصائي الأشعة</h3>
+                            <ul class="check-list">
+                                <li><i class="fa fa-check-circle"></i><span>استقبال طلبات الأشعة ومراجعة تفاصيل الفحص وبيانات المريض.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>تحديث حالة الطلب وإتاحته للأطراف المخولة.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>إدارة المعلومات المهنية وملف مركز الأشعة.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-phr">
+                        <div class="role-detail-panel">
+                            <h3 class="mb-3"><i class="fa fa-pills text-primary ms-2"></i>واجهة الصيدلي</h3>
+                            <ul class="check-list">
+                                <li><i class="fa fa-check-circle"></i><span>استعراض الوصفات والطلبات الدوائية الواردة من الأطباء.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>مراجعة تفاصيل الدواء وبيانات المريض وتحديث حالة الطلب.</span></li>
+                                <li><i class="fa fa-check-circle"></i><span>إدارة الملف المهني وبيانات الصيدلية التابعة للمركز.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="role-admin">
+                        <div class="role-detail-panel">
+                            <div class="row g-5 align-items-center">
+                                <div class="col-lg-6">
+                                    <h3 class="mb-3"><i class="fa fa-shield-alt text-primary ms-2"></i>لوحة الإدارة والتحكم</h3>
+                                    <ul class="check-list">
+                                        <li><i class="fa fa-check-circle"></i><span>إدارة جميع المستخدمين والأدوار السبعة واعتماد الممارسين الصحيين أو تعليقهم.</span></li>
+                                        <li><i class="fa fa-check-circle"></i><span>إدارة القوائم المرجعية: العيادات، التخصصات، الدرجات العلمية، اللغات، والرسائل المرجعية.</span></li>
+                                        <li><i class="fa fa-check-circle"></i><span>إدارة أدلة الأدوية والمختبر والأشعة.</span></li>
+                                        <li><i class="fa fa-check-circle"></i><span>إدارة المواعيد، الشكاوى، الإشعارات، والتقارير والنتائج المالية.</span></li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="video-poster-card" data-wabil-video data-video-type="mp4" data-video-src="video/wabil-admin.mp4" data-video-title="فيديو — لوحة الإدارة والأدوار السبعة" data-video-hint="ملف الفيديو المتوقع: video/wabil-admin.mp4 (المدة المقترحة: 60 ثانية)">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-bold">لوحة الإدارة</span>
+                                            <span class="small text-white-50">60 ثانية</span>
+                                        </div>
+                                        <div class="text-center my-4">
+                                            <span class="video-play-btn"><i class="fa fa-play"></i></span>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-white mb-1">جولة في لوحة التحكم والإدارة</h5>
+                                            <p class="mb-0 text-white-50 small">اعتماد الأطباء، إدارة القوائم المرجعية، ومؤشرات المالية</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid bg-primary text-light footer wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5 px-lg-5">
+                <div class="row g-5">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/logo/logo.png" alt="شعار منصة وابل" style="max-height: 36px; width: auto;">
+                            <h4 class="text-white mb-0 ms-2">منصة وابل</h4>
+                        </div>
+                        <p class="mb-3">منظومة طب عن بُعد متكاملة تربط المريض والتابع، الطبيب، الاستقبال، المختبر، الأشعة، الصيدلية، والإدارة في تطبيق واحد بهوية مركزك.</p>
+                        <p class="mb-2"><i class="fa fa-envelope ms-2"></i><a href="contact.html" class="text-light">تواصل معنا</a></p>
+                        <p class="mb-0"><i class="fa fa-clock ms-2"></i>الأحد – الخميس | 9:00 ص – 5:00 م (بتوقيت الرياض)</p>
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <h4 class="text-white mb-4">المنصة</h4>
+                        <a class="btn btn-link" href="index.html">الرئيسية</a>
+                        <a class="btn btn-link" href="about.html">عن المنصة</a>
+                        <a class="btn btn-link" href="feature.html">الخصائص</a>
+                        <a class="btn btn-link" href="roles.html">الأدوار السبعة</a>
+                        <a class="btn btn-link" href="pricing.html">الباقات</a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <h4 class="text-white mb-4">معلومات القرار</h4>
+                        <a class="btn btn-link" href="implementation.html">رحلة الإطلاق والدعم</a>
+                        <a class="btn btn-link" href="security.html">الأمان وملكية البيانات</a>
+                        <a class="btn btn-link" href="review.html">الأثر وسيناريوهات الاستخدام</a>
+                        <a class="btn btn-link" href="faq.html">الأسئلة الشائعة</a>
+                        <a class="btn btn-link" href="contact.html">احجز عرضًا تجريبيًا</a>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <h4 class="text-white mb-4">ابدأ عرضك المباشر</h4>
+                        <p>شاهد رحلة المريض، مكالمات الفيديو، أدوات الطبيب، ولوحة الإدارة في جلسة مباشرة مخصصة لمنشأتك.</p>
+                        <a href="contact.html" class="btn btn-light rounded-pill py-2 px-4 mt-2 fw-bold text-primary">اطلب عرضًا تجريبيًا</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container px-lg-5">
+                <div class="copyright">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="index.html">منصة وابل</a> - جميع الحقوق محفوظة.
+                        </div>
+                        <div class="col-md-6 text-center text-md-end">
+                            <div class="footer-menu">
+                                <a href="security.html">الأمان والامتثال</a>
+                                <a href="faq.html">الأسئلة الشائعة</a>
+                                <a href="contact.html">الدعم</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reusable Video Modal -->
+        <div class="modal fade" id="wabilVideoModal" tabindex="-1" aria-labelledby="wabilVideoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                    <div class="modal-header border-0 bg-dark text-white px-4 py-3">
+                        <h5 class="modal-title text-white mb-0" id="wabilVideoModalLabel">فيديو تعريفي — منصة وابل</h5>
+                        <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                    </div>
+                    <div class="modal-body p-0 bg-black">
+                        <div class="ratio ratio-16x9" id="wabilVideoContainer"></div>
+                    </div>
+                    <div class="modal-footer border-0 bg-light justify-content-between px-4 py-2">
+                        <small class="text-muted" id="wabilVideoHint"></small>
+                        <a href="contact.html" class="btn btn-sm btn-primary-gradient rounded-pill px-3">احجز عرضًا مباشرًا</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-lg-square back-to-top pt-2" aria-label="العودة للأعلى"><i class="bi bi-arrow-up text-white"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js?v=4"></script>
+</body>
+
+</html>
