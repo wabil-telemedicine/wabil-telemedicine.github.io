@@ -217,27 +217,29 @@
         });
     }
 
-    // Contact Form AJAX Submission (compatible with static hosting such as GitHub Pages)
+    // Contact Form Submission (supports both AJAX JSON and native POST ?sent=1 redirect)
     var contactForm = document.getElementById('wabilContactForm');
     if (contactForm) {
+        var successBox = document.getElementById('wabilContactSuccess');
+        var errorBox = document.getElementById('wabilContactError');
+        if (window.location.search.indexOf('sent=1') !== -1 && successBox) {
+            successBox.classList.remove('d-none');
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         contactForm.addEventListener('submit', function (e) {
+            var endpoint = (contactForm.getAttribute('action') || '').trim();
+            // Only intercept via AJAX when using an /ajax/ endpoint; otherwise allow native POST
+            if (!endpoint || endpoint.indexOf('/ajax/') === -1) {
+                return;
+            }
+
             e.preventDefault();
-            var successBox = document.getElementById('wabilContactSuccess');
-            var errorBox = document.getElementById('wabilContactError');
             var submitBtn = document.getElementById('wabilContactSubmit');
             var originalText = submitBtn ? submitBtn.textContent : 'إرسال الطلب';
-            var endpoint = (contactForm.getAttribute('action') || '').trim();
 
             if (successBox) successBox.classList.add('d-none');
             if (errorBox) errorBox.classList.add('d-none');
-
-            if (!endpoint) {
-                if (errorBox) {
-                    errorBox.classList.remove('d-none');
-                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                return;
-            }
 
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -250,7 +252,7 @@
             });
 
             var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
             fetch(endpoint, {
                 method: 'POST',
@@ -262,8 +264,10 @@
                 signal: controller ? controller.signal : undefined
             })
                 .then(function (response) {
-                    return response.json().then(function (data) {
-                        return { ok: response.ok, data: data };
+                    return response.text().then(function (text) {
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (_) {}
+                        return { ok: response.ok, status: response.status, data: data, raw: text };
                     });
                 })
                 .then(function (result) {
@@ -275,20 +279,24 @@
                         }
                         contactForm.reset();
                     } else {
-                        var msg = (result.data && result.data.message) ? result.data.message : '';
+                        var msg = (result.data && result.data.message) ? result.data.message : ('HTTP ' + result.status);
+                        console.error('FormSubmit error:', result);
                         if (errorBox) {
                             if (msg.toLowerCase().indexOf('activat') !== -1 || msg.toLowerCase().indexOf('confirm') !== -1) {
-                                errorBox.innerHTML = '<i class="fa fa-envelope ms-2"></i><strong>يتطلب تفعيلًا لمرة واحدة:</strong> يرجى فتح بريد <code>wabil.telemedicine@gmail.com</code> (ومجلد الرسائل غير المرغوب فيها Spam) والضغط على رابط التفعيل من FormSubmit، ثم إعادة الإرسال.';
+                                errorBox.innerHTML = '<i class="fa fa-envelope ms-2"></i><strong>يتطلب تفعيلًا لمرة واحدة:</strong> يرجى فتح بريد <code>wabil.telemedicine@gmail.com</code> (ومجلد Spam) والضغط على رابط التفعيل من FormSubmit، ثم إعادة الإرسال.';
                             } else {
-                                errorBox.innerHTML = '<i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.';
+                                errorBox.innerHTML = '<i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.<br><small class="text-muted" dir="ltr">' + msg + '</small>';
                             }
                             errorBox.classList.remove('d-none');
                             errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
                     }
                 })
-                .catch(function () {
+                .catch(function (err) {
+                    console.error('FormSubmit fetch failed:', err);
+                    var errText = (err && err.name === 'AbortError') ? 'Request timed out (15s)' : ((err && err.message) ? err.message : 'Network/CORS error');
                     if (errorBox) {
+                        errorBox.innerHTML = '<i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.<br><small class="text-muted" dir="ltr">' + errText + '</small>';
                         errorBox.classList.remove('d-none');
                         errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
