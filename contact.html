@@ -95,11 +95,11 @@
                         <div id="wabilContactError" class="alert alert-danger rounded-4 border-0 shadow-sm d-none mb-4" role="alert">
                             <i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا مباشرةً عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.
                         </div>
-                        <form id="wabilContactForm" action="https://formsubmit.co/3880396cee241a2fd3ed4a374043fe49" method="POST" class="bg-white rounded-4 p-4 border shadow-sm">
-                            <input type="hidden" name="_subject" value="طلب تواصل جديد — منصة وابل">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <form id="wabilContactForm" action="https://api.web3forms.com/submit" method="POST" data-ajax="true" class="bg-white rounded-4 p-4 border shadow-sm">
+                            <input type="hidden" name="access_key" id="web3formsAccessKey" value="35339904-1b94-4b63-909b-213523701fb2">
+                            <input type="hidden" name="subject" value="طلب تواصل جديد — منصة وابل">
+                            <input type="hidden" name="from_name" value="منصة وابل - نموذج التواصل">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating">
@@ -248,7 +248,7 @@
     <script src="lib/counterup/counterup.min.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js?v=9"></script>
+    <script src="js/main.js?v=10"></script>
 </body>
 
 </html>

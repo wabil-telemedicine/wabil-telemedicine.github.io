@@ -229,12 +229,21 @@
 
         contactForm.addEventListener('submit', function (e) {
             var endpoint = (contactForm.getAttribute('action') || '').trim();
-            // Only intercept via AJAX when using an /ajax/ endpoint; otherwise allow native POST
-            if (!endpoint || endpoint.indexOf('/ajax/') === -1) {
+            var useAjax = contactForm.getAttribute('data-ajax') === 'true' || endpoint.indexOf('/ajax/') !== -1;
+            if (!endpoint || !useAjax) {
                 return;
             }
 
             e.preventDefault();
+            var keyInput = contactForm.querySelector('input[name="access_key"]');
+            if (keyInput && (!keyInput.value || keyInput.value === 'YOUR_ACCESS_KEY_HERE')) {
+                if (errorBox) {
+                    errorBox.innerHTML = '<i class="fa fa-key ms-2"></i><strong>تبقّت خطوة واحدة:</strong> يرجى وضع رمز <code>access_key</code> الخاص بـ Web3Forms داخل <code>contact.html</code>.';
+                    errorBox.classList.remove('d-none');
+                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
             var submitBtn = document.getElementById('wabilContactSubmit');
             var originalText = submitBtn ? submitBtn.textContent : 'إرسال الطلب';
 
