@@ -90,63 +90,70 @@
                     </div>
                     <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
                         <div id="wabilContactSuccess" class="alert alert-success rounded-4 border-0 shadow-sm d-none mb-4" role="alert">
-                            <i class="fa fa-check-circle ms-2"></i><strong>شكرًا لتواصلك!</strong> تم استلام بيانات طلبك مبدئيًا على الواجهة، ويمكن ربط النموذج بالبريد أو نظام CRM مباشرة عند الإطلاق.
+                            <i class="fa fa-check-circle ms-2"></i><strong>شكرًا لتواصلك!</strong> تم إرسال طلبك بنجاح إلى فريق منصة وابل، وسنتواصل معك في أقرب وقت.
                         </div>
-                        <form id="wabilContactForm" class="bg-white rounded-4 p-4 border shadow-sm">
+                        <div id="wabilContactError" class="alert alert-danger rounded-4 border-0 shadow-sm d-none mb-4" role="alert">
+                            <i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا مباشرةً عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.
+                        </div>
+                        <form id="wabilContactForm" action="https://formsubmit.co/ajax/wabil.telemedicine@gmail.com" method="POST" class="bg-white rounded-4 p-4 border shadow-sm">
+                            <input type="hidden" name="_subject" value="طلب تواصل جديد — منصة وابل">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="text" class="form-control" id="name" placeholder="الاسم الكامل" required>
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="الاسم الكامل" required>
                                         <label for="name">الاسم الكامل</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="email" class="form-control" id="email" placeholder="البريد الإلكتروني" required>
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="البريد الإلكتروني" required>
                                         <label for="email">البريد الإلكتروني</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="tel" class="form-control" id="phone" placeholder="رقم الجوال" required>
+                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="رقم الجوال" required>
                                         <label for="phone">رقم الجوال</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="text" class="form-control" id="clinic" placeholder="اسم المنشأة الطبية" required>
+                                        <input type="text" class="form-control" id="clinic" name="clinic" placeholder="اسم المنشأة الطبية" required>
                                         <label for="clinic">اسم المنشأة الطبية</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <select class="form-select" id="doctorsCount">
-                                            <option value="1-5">1 إلى 5 أطباء</option>
-                                            <option value="6-10" selected>6 إلى 10 أطباء</option>
-                                            <option value="11-30">11 إلى 30 طبيبًا</option>
-                                            <option value="30+">أكثر من 30 طبيبًا</option>
+                                        <select class="form-select" id="doctorsCount" name="doctors_count">
+                                            <option value="1 إلى 5 أطباء">1 إلى 5 أطباء</option>
+                                            <option value="6 إلى 10 أطباء" selected>6 إلى 10 أطباء</option>
+                                            <option value="11 إلى 30 طبيبًا">11 إلى 30 طبيبًا</option>
+                                            <option value="أكثر من 30 طبيبًا">أكثر من 30 طبيبًا</option>
                                         </select>
                                         <label for="doctorsCount">عدد الأطباء التقريبي</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <select class="form-select" id="requestType">
-                                            <option value="demo" selected>حجز عرض تجريبي مباشر</option>
-                                            <option value="quote">طلب عرض سعر مخصص</option>
-                                            <option value="integration">استشارة تكامل وتوسع</option>
+                                        <select class="form-select" id="requestType" name="request_type">
+                                            <option value="حجز عرض تجريبي مباشر" selected>حجز عرض تجريبي مباشر</option>
+                                            <option value="طلب عرض سعر مخصص">طلب عرض سعر مخصص</option>
+                                            <option value="استشارة تكامل وتوسع">استشارة تكامل وتوسع</option>
                                         </select>
                                         <label for="requestType">نوع الطلب</label>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="form-floating">
-                                        <textarea class="form-control" placeholder="اكتب تفاصيل احتياجك" id="message" style="height: 145px"></textarea>
+                                        <textarea class="form-control" placeholder="اكتب تفاصيل احتياجك" id="message" name="message" style="height: 145px"></textarea>
                                         <label for="message">تفاصيل إضافية عن احتياج منشأتك (اختياري)</label>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-primary-gradient rounded-pill py-3 px-5 w-100 w-sm-auto" type="submit">إرسال الطلب</button>
+                                    <button id="wabilContactSubmit" class="btn btn-primary-gradient rounded-pill py-3 px-5 w-100 w-sm-auto" type="submit">إرسال الطلب</button>
                                 </div>
                             </div>
                         </form>
@@ -241,7 +248,7 @@
     <script src="lib/counterup/counterup.min.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js?v=4"></script>
+    <script src="js/main.js?v=7"></script>
 </body>
 
 </html>

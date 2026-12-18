@@ -217,17 +217,61 @@
         });
     }
 
-    // Contact Form Instant Confirmation
+    // Contact Form AJAX Submission (compatible with static hosting such as GitHub Pages)
     var contactForm = document.getElementById('wabilContactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            var alertBox = document.getElementById('wabilContactSuccess');
-            if (alertBox) {
-                alertBox.classList.remove('d-none');
-                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var successBox = document.getElementById('wabilContactSuccess');
+            var errorBox = document.getElementById('wabilContactError');
+            var submitBtn = document.getElementById('wabilContactSubmit');
+            var originalText = submitBtn ? submitBtn.textContent : 'إرسال الطلب';
+            var endpoint = (contactForm.getAttribute('action') || '').trim();
+
+            if (successBox) successBox.classList.add('d-none');
+            if (errorBox) errorBox.classList.add('d-none');
+
+            if (!endpoint) {
+                if (errorBox) {
+                    errorBox.classList.remove('d-none');
+                    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
             }
-            contactForm.reset();
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'جاري الإرسال...';
+            }
+
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(contactForm)
+            })
+                .then(function (response) {
+                    if (!response.ok) throw new Error('Request failed');
+                    return response.json();
+                })
+                .then(function () {
+                    if (successBox) {
+                        successBox.classList.remove('d-none');
+                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    contactForm.reset();
+                })
+                .catch(function () {
+                    if (errorBox) {
+                        errorBox.classList.remove('d-none');
+                        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                })
+                .finally(function () {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                });
         });
     }
 
