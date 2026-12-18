@@ -244,21 +244,48 @@
                 submitBtn.textContent = 'جاري الإرسال...';
             }
 
+            var payload = {};
+            new FormData(contactForm).forEach(function (value, key) {
+                payload[key] = value;
+            });
+
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+
             fetch(endpoint, {
                 method: 'POST',
-                headers: { 'Accept': 'application/json' },
-                body: new FormData(contactForm)
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload),
+                signal: controller ? controller.signal : undefined
             })
                 .then(function (response) {
-                    if (!response.ok) throw new Error('Request failed');
-                    return response.json();
+                    return response.json().then(function (data) {
+                        return { ok: response.ok, data: data };
+                    });
                 })
-                .then(function () {
-                    if (successBox) {
-                        successBox.classList.remove('d-none');
-                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                .then(function (result) {
+                    var isSuccess = result.ok && result.data && result.data.success !== 'false' && result.data.success !== false;
+                    if (isSuccess) {
+                        if (successBox) {
+                            successBox.classList.remove('d-none');
+                            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        contactForm.reset();
+                    } else {
+                        var msg = (result.data && result.data.message) ? result.data.message : '';
+                        if (errorBox) {
+                            if (msg.toLowerCase().indexOf('activat') !== -1 || msg.toLowerCase().indexOf('confirm') !== -1) {
+                                errorBox.innerHTML = '<i class="fa fa-envelope ms-2"></i><strong>يتطلب تفعيلًا لمرة واحدة:</strong> يرجى فتح بريد <code>wabil.telemedicine@gmail.com</code> (ومجلد الرسائل غير المرغوب فيها Spam) والضغط على رابط التفعيل من FormSubmit، ثم إعادة الإرسال.';
+                            } else {
+                                errorBox.innerHTML = '<i class="fa fa-exclamation-circle ms-2"></i><strong>تعذّر الإرسال مؤقتًا.</strong> يرجى المحاولة مرة أخرى أو مراسلتنا عبر <a href="mailto:wabil.telemedicine@gmail.com" class="alert-link">wabil.telemedicine@gmail.com</a>.';
+                            }
+                            errorBox.classList.remove('d-none');
+                            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
                     }
-                    contactForm.reset();
                 })
                 .catch(function () {
                     if (errorBox) {
@@ -267,6 +294,7 @@
                     }
                 })
                 .finally(function () {
+                    if (timeoutId) clearTimeout(timeoutId);
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.textContent = originalText;
