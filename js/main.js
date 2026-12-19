@@ -212,6 +212,12 @@
             modalInstance.show();
         });
 
+        videoModalEl.addEventListener('hide.bs.modal', function () {
+            if (videoModalEl.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        });
+
         videoModalEl.addEventListener('hidden.bs.modal', function () {
             videoContainer.innerHTML = '';
         });
